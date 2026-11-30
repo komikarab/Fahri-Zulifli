@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahri Zulkifli Siregar — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        .card-surface {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-slate-950">
+
+    <!-- =================================================================== -->
+    <!-- NAVIGASI RINGKAS                                                    -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+            <a href="#profil" class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center font-mono font-bold text-xs text-slate-950">
+                    FZ
+                </span>
+                <span class="font-semibold text-sm tracking-tight text-white">Fahri Zulkifli</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm font-medium text-slate-400">
+                <a href="#About" class="hover:text-sky-400 transition-colors">Profil</a>
+                <a href="#karya" class="hover:text-sky-400 transition-colors">Karya</a>
+                <a href="#sosmed" class="text-sky-400 hover:text-sky-300 transition-colors">Sosial Media</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5">
+
+        <!-- =============================================================== -->
+        <!-- 1. HERO & PROFIL SINGKAT                                        -->
+        <!-- =============================================================== -->
+        <section id="profil" class="py-16 sm:py-24 border-b border-slate-800/80">
+            <div class="max-w-3xl space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 font-mono text-xs text-sky-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span>Bekasi, Indonesia &bull; MTS-PUTRA &amp; Mahad Alfurqan Alislami Gresik</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                    Fahri Zulkifli <span class="text-sky-400">Siregar</span>
+                </h1>
+<p class="font-mono text-xs sm:text-sm text-emerald-400 tracking-wide">
+                    Santri &bull; Pembelajar Teknologi &bull; Berkarya
+                </p>
+
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Menuntut ilmu agama di pesantren sembari belajar membangun solusi digital sederhana dari nol, Dan berfokus melatih kemampuan dasar pemrograman web.
+
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#karya" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white hover:text-slate-950 font-semibold text-xs sm:text-sm transition-colors">
+                        Lihat Latihan &amp; Karya
+                    </a>
+                    <a href="#sosmed" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm transition-colors"> Sosmed
+                    </a>
+                </div>
+            </div>
+        </section>
+<!-- =============================================================== -->
+<!-- 2. KARYA & KHIDMAH PILIHAN (GRID 3 KARTU + FILTER KATEGORI)     -->
+<!-- =============================================================== -->
+<section id="karya" class="py-16 sm:py-20 border-b border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">Portofolio </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Karya &amp; Latihan Santri</h2>
+        </div>
+
+        <!-- Filter Kategori Sederhana -->
+        <div class="flex flex-wrap gap-2" id="filterGroup">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-slate-950 font-semibold transition-colors">
+                Semua
+            </button>
+            <button type="button" data-filter="aplikasi" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors">
+                Utilitas Ma'had
+            </button>
+            <button type="button" data-filter="ilmiyah" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-colors">
+                Lughoh &amp; Mutun
+            </button>
+        </div>
+    </div>
+
+    <!-- Grid 3 Kartu -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="projectGrid">
+        
+        <!-- Kartu 1 -->
+        <article data-category="aplikasi" class="project-item card-surface rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+                <span class="inline-block font-mono text-[11px] text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-md mb-4">
+                    Latihan Web &bull; Tahfidz
+                </span>
+                <h3 class="text-lg font-bold text-white leading-snug">
+                    Halaman Target Ziyadah &amp; Muroja'ah
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                    Proyek perdana belajar struktur HTML dan penataan CSS untuk membuat tabel pantauan hafalan Al-Qur'an, daftar juz, serta catatan evaluasi mandiri yang rapi.
+                </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+                <span>HTML</span> &bull; <span>CSS Dasar</span> &bull; <span>Tabel</span>
+            </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article data-category="aplikasi" class="project-item card-surface rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+                <span class="inline-block font-mono text-[11px] text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-md mb-4">
+                    Utilitas &bull; Cetak Saku
+                </span>
+                <h3 class="text-lg font-bold text-white leading-snug">
+                    Penata Booklet Mutun Ilmiyyah &amp; Dzikir
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                    Alat bantu berbasis browser untuk mengatur tata letak halaman PDF format buku saku matan aqidah, hadits arba'in, dan dzikir pagi-petang agar siap cetak.
+                </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+                <span>Client-Side</span> &bull; <span>PDF Booklet</span> &bull; <span>Tanpa Kuota</span>
+            </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article data-category="ilmiyah" class="project-item card-surface rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+                <span class="inline-block font-mono text-[11px] text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-md mb-4">
+                    Lughoh &amp; Fawaid
+                </span>
+                <h3 class="text-lg font-bold text-white leading-snug">
+                    Arsip Mufrodat, Nahwu-Shorof &amp; Fawaid Kajian
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+                    Kumpulan catatan kaidah bahasa Arab (<span class="italic text-slate-300">I'dad Lughowi</span>), rangkuman faedah ta'lim masyaikh, serta kontribusi artikel ringan untuk media ukhuwah santri.
+                </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+                <span>Bahasa Arab</span> &bull; <span>Mutun Ilmiyyah</span> &bull; <span>MUFID</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+        <!-- =============================================================== -->
+        <!-- 3. FOOTER & TAUTAN SOSIAL MEDIA (SIAP CANTOL)                   -->
+        <!-- =============================================================== -->
+        <footer id="sosmed" class="py-16">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-sky-400">Kontak &amp; Jejaring</span>
+                    <h2 class="text-2xl font-bold text-white mt-1">Terhubung di Sosial Media</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Kunjungi sosial media nya, berdiskusi belajar pemrograman web, maupun berbagi catatan kajian </span>.
+                    </p>
+                </div>
+
+                <!-- Tombol Salin Email Cepat -->
+                <button id="copyEmailBtn" type="button" data-email="FahriZulkifli478@gmail.com" class="self-start md:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-mono text-sky-400 transition-colors">
+                    <span id="copyBtnText">FahriZulkifli478@gmail.com</span>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- GANTI LINK SOSMED DI SINI -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                
+
+
+                <!-- 3. Instagram -->
+                <a href="https://www.instagram.com/frz_zul08?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="card-surface rounded-xl p-3.5 flex items-center gap-3 text-slate-200 hover:text-sky-400">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3Z"/></svg>
+                    <span class="text-xs font-semibold">Instagram</span>
+                </a>
+
+                <!-- 4. WhatsApp -->
+                <a href="https://wa.me/6285693628259" target="_blank" rel="noopener noreferrer" class="card-surface rounded-xl p-3.5 flex items-center gap-3 text-slate-200 hover:text-sky-400">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+                    <span class="text-xs font-semibold">WhatsApp</span>
+                </a>
+
+                <!-- 5. Email -->
+                <a href="mailto:FahriZulkifli478@gmail.com" class="card-surface rounded-xl p-3.5 flex items-center gap-3 text-slate-200 hover:text-sky-400">
+                    <svg class="w-5 h-5 fill-none stroke-current shrink-0" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span class="text-xs font-semibold">Email</span>
+                </a>
+
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <span>&copy; <span id="year"></span> Fahri Zulkifli Siregar.</span>
+                <span class="font-mono">Santri &bull; Edukasi &bull; Berkarya</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT RINGKAS & BERSIH                                         -->
+    <!-- =================================================================== -->
+    <script>
+        // Tahun Otomatis
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Filter Kategori Karya
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectItems = document.querySelectorAll('.project-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-sky-500', 'text-slate-950', 'font-semibold');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.add('bg-sky-500', 'text-slate-950', 'font-semibold');
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+
+                projectItems.forEach(item => {
+                    item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // Salin Email ke Papan Klip
+        const copyBtn = document.getElementById('copyEmailBtn');
+        const copyText = document.getElementById('copyBtnText');
+
+        copyBtn.addEventListener('click', () => {
+            const email = copyBtn.dataset.email;
+            const el = document.createElement('textarea');
+            el.value = email;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            copyText.textContent = 'Email Tersalin!';
+            setTimeout(() => { copyText.textContent = email; }, 2000);
+        });
+    </script>
+</body>
+</html>
